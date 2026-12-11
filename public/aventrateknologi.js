@@ -676,28 +676,19 @@ function PageHome(view) {
   const faq = FAQ.slice(0, 4).map(f => `<details><summary>${esc(f[0])}<span class="faq__pm" aria-hidden="true"></span></summary><p>${esc(f[1])}</p></details>`).join('');
 
   view.innerHTML = `
-  <section class="av" aria-labelledby="h1"><div class="wrap av__in">
-    <div class="av__txt">
-      <p class="av__pill">Sekali tekan</p>
-      <h1 id="h1">Pilih, scan, <span>beres.</span></h1>
-      <p class="av__sub">Alurnya kelihatan dari awal. Pilih produk, isi tujuan, lalu scan QRIS. Harga tampil sebelum kamu bayar, tanpa biaya admin.</p>
-      <ol class="av__steps"><li><a href="/topup">1. Pilih</a></li><li><a href="/isi-ulang">2. Isi data</a></li><li><a href="/bantuan">3. Scan QRIS</a></li></ol>
-      <div class="av__cta"><a class="av__btn av__btn--main" href="/topup">Top Up Game ${ui('arrow', 18)}</a><a class="av__btn" href="/isi-ulang">Pulsa &amp; Tagihan</a></div>
+  <section class="av2" aria-labelledby="h1"><div class="wrap av2__in">
+    <div class="av2__txt">
+      <p class="av2__pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#E8455A"/></svg>Konter Pulsa &amp; Top Up Game</p>
+      <h1 id="h1">Pilih, scan,<br><span>beres<i>.</i><svg viewBox="0 0 220 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15C60 4 150 3 216 10" fill="none" stroke="#F49AA5" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
+      <p class="av2__sub">Alurnya kelihatan dari awal. Pilih produk, isi tujuan, lalu scan QRIS. Harga tampil sebelum kamu bayar, tanpa biaya admin.</p>
+      <ol class="av2__steps"><li><a href="/topup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="6"/><path d="M7 11v4M5 13h4M16 12h.1M18 14h.1"/></svg>1. Pilih</a></li><li class="av2__sep" aria-hidden="true"><svg class="av2__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></li><li><a href="/isi-ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg>2. Isi data</a></li><li class="av2__sep" aria-hidden="true"><svg class="av2__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></li><li><a href="/bantuan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg>3. Scan QRIS</a></li></ol>
+      <div class="av2__cta"><a class="av2__btn av2__btn--main" href="/topup">Top Up Game ${ui('arrow', 18)}</a><a class="av2__btn" href="/isi-ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.500"/><path d="M11 18h2"/></svg>Pulsa &amp; Tagihan</a></div>
     </div>
-    <div class="av__vis">
-      <div class="av__vm">
-        <div class="av__win">${[...['mlbb', 'ff', 'pubg', 'genshin', 'hok', 'roblox'].map(id => GAMES.find(g => g.id === id)).filter(Boolean).map(g => `<a class="av__slot" href="${Catalog.href(g)}" aria-label="${esc(g.name)}"><img src="/games/${g.id}.jpg" alt="" width="128" height="128"></a>`),
-          ...['pulsa', 'pln', 'ewallet'].map(id => PPOB.find(x => x.id === id)).map(x => `<a class="av__slot av__slot--ppob" href="${Catalog.href(x)}" aria-label="${esc(x.short || x.name)}">${ppobIcon(x.icon)}</a>`)].join('')}</div>
-        <div class="av__btns" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="av__tray" aria-hidden="true"><span>QRIS</span></div>
-      </div>
-      <span class="av__stk av__stk--bolt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
-      <span class="av__stk av__stk--star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c.8 5.200 4.800 9.200 10 10-5.200.8-9.200 4.800-10 10-.8-5.200-4.800-9.200-10-10 5.200-.8 9.200-4.800 10-10z"/></svg></span>
-    </div>
+    <img class="av2__art" src="/hero/av-phone.webp" alt="Top up game, pulsa, PLN, dan e-wallet, bayar dengan QRIS" width="780" height="575">
   </div></section>
 
   <section class="wrap k-sec avg" aria-labelledby="h-pop"><div class="avg__h"><div><h2 id="h-pop">Game populer</h2><p>Isi ID, pilih item, bayar.</p></div><a href="/topup">Semua game ${ui('arrow', 16)}</a></div>
-    <ul>${['mlbb', 'ff', 'pubg', 'genshin', 'hok', 'roblox', 'codm', 'magicchess'].map(id => GAMES.find(g => g.id === id)).filter(Boolean).map(g => `<li><a href="${Catalog.href(g)}"><img src="/games/${g.id}.jpg" alt="" width="128" height="128" loading="lazy"><span><b>${esc(g.name)}</b><small>Mulai ${rp(minPrice(g))}</small></span></a></li>`).join('')}</ul>
+    <ul>${['mlbb', 'ff', 'pubg', 'genshin', 'hok', 'roblox', 'codm', 'magicchess'].map(id => GAMES.find(g => g.id === id)).filter(Boolean).map(g => `<li><a href="${Catalog.href(g)}"><img src="/games/${g.id}.jpg" alt="" width="128" height="128" loading="lazy"><span><b>${esc(g.name)}</b><small>${esc(g.unit || 'Item game')}<em class="avp"> · mulai ${rp(minPrice(g))}</em></small></span><svg class="av2__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>`).join('')}</ul>
   </section>
 
   <section class="wrap k-sec" aria-labelledby="h-best">${secHead('Paling sering dipilih', 'Tekan barisnya, nominalnya langsung terpilih.', 'h-best')}<div class="pbrd">${[['ppob', 'Kebutuhan harian'], ['game', 'Meja gamer']].map(g => `<div><h3>${g[1]}</h3><ul>${Catalog.featured.filter(f => f[0] === g[0]).map(f => { const svc = Catalog.service(f[0], f[1]), p = Catalog.product(svc, f[2]); return svc && p ? `<li><a href="${Catalog.href(svc, p.id)}"><span>${esc(p.name)}<small>${esc(svc.short || svc.name)}</small></span><i aria-hidden="true"></i><b>${rp(p.price)}</b></a></li>` : ''; }).join('')}</ul></div>`).join('')}</div></section>
