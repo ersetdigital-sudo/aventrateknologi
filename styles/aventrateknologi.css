@@ -1200,3 +1200,29 @@ header.top,#top{border-bottom:1px solid #EEE7EE!important}
 .avp{font-style:normal}
 @media (max-width:767px){.avp{display:none}.av2__steps a svg{display:none}.av2__steps a{white-space:nowrap}}
 @media (max-width:767px){.av2__steps li{display:flex}.av2__steps a{width:100%}}
+/* HP sesuai mockup: HP di samping judul, langkah satu baris, daftar game 1 kolom */
+@media (max-width:767px){
+.av2{margin:10px 10px 0;border:0;border-radius:28px;background:linear-gradient(180deg,#FBF1F5,#F8F3F9)}
+.av2__in{position:relative;padding-top:22px;padding-bottom:24px}
+.av2__txt{position:relative;z-index:1}
+.av2__pill{font-size:12.500px;padding:7px 12px 7px 10px}
+.av2 h1{font-size:clamp(38px,11vw,46px)}
+.av2__sub{max-width:54%;font-size:13.500px;margin-top:16px}
+.av2__art{position:absolute;right:-14px;top:70px;width:56%;max-width:260px;z-index:0;margin:0}
+.av2__steps{display:flex!important;flex-wrap:nowrap;gap:4px;margin-top:26px}
+.av2__steps li{display:flex;flex:1 1 auto}
+.av2__sep{display:grid!important;flex:none!important}.av2__chev{width:14px;height:14px}
+.av2__steps a{width:100%;justify-content:center;gap:5px;padding:0 6px;min-height:44px;font-size:12px;white-space:nowrap}
+.av2__steps a svg{display:block!important;width:16px;height:16px}
+.av2__cta{margin-top:18px}
+.av2__btn--main svg:first-child{width:22px;height:22px}
+.avg ul{grid-template-columns:1fr!important}
+.avg li a{padding:12px 14px!important;gap:14px}
+.avg img{width:52px;height:52px}
+.avg .avp{display:inline!important}
+.avg small{-webkit-line-clamp:unset;display:block!important}
+.avg .av2__chev{display:block!important}
+}
+@media (max-width:767px){.av2{overflow:hidden}.av2__art{right:-6px}}
+.top .mnav summary{border:1px solid #E3DCE4!important;box-shadow:none!important;border-radius:14px!important}
+@media (max-width:767px){.av2__art{width:62%;max-width:290px;top:58px}.avg{padding-top:28px!important}.top .top__find{border-radius:14px!important}}
