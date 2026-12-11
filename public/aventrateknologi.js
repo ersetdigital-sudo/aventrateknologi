@@ -58,6 +58,11 @@ const GAMES = [
   { id: 'steam', name: 'Steam Wallet', cat: 'Voucher', color: '#1B6FA8', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzFENkI1NyIvPjxyZWN0IHg9Ijg0IiB5PSIxMTgiIHdpZHRoPSIyMzIiIGhlaWdodD0iMTY4IiByeD0iMzAiIGZpbGw9IiMxMjJCMjQiLz48cmVjdCB4PSIyMjQiIHk9IjE3OCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSI1OCIgcng9IjI5IiBmaWxsPSIjMUQ2QjU3IiBzdHJva2U9IiMxMjJCMjQiIHN0cm9rZS13aWR0aD0iMTAiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyMDciIHI9IjExIiBmaWxsPSIjMTIyQjI0Ii8+PC9zdmc+', unit: 'Steam Wallet', desc: 'Kode Steam Wallet dikirim ke email.',
     fields: [{ key: 'email', label: 'Email Penerima Kode', type: 'email', placeholder: 'nama@email.com', help: 'Kode voucher dikirim ke email ini.' }],
     products: mk('s', [['Steam Wallet Rp12.000', 14000], ['Steam Wallet Rp45.000', 50000], ['Steam Wallet Rp60.000', 66000], ['Steam Wallet Rp90.000', 99000, 'Populer'], ['Steam Wallet Rp120.000', 130000], ['Steam Wallet Rp250.000', 270000], ['Steam Wallet Rp400.000', 430000]]) },
+  { id: 'magicchess', name: 'Magic Chess: Go Go', cat: 'Strategi', color: '#3A2578', cover: '', unit: 'Diamonds', desc: 'Top up Diamonds Magic Chess: Go Go.',
+    fields: [
+      { key: 'id', label: 'User ID', digits: true, min: 6, max: 12, placeholder: '12345678', help: 'Buka profil di Magic Chess: Go Go. ID-nya beda dengan Mobile Legends.' },
+      { key: 'zone', label: 'Server', digits: true, min: 3, max: 6, placeholder: '1234', help: 'Angka dalam kurung di samping User ID, tanpa kurung.' }],
+    products: mk('mc', [['5 Diamonds', 2000], ['12 Diamonds', 5500], ['19 Diamonds', 7500], ['28 Diamonds', 10500], ['44 Diamonds', 13500], ['59 Diamonds', 19000], ['85 Diamonds', 27500], ['Weekly Card', 33000], ['170 Diamonds', 51500], ['240 Diamonds', 73500], ['408 Diamonds', 120500], ['568 Diamonds', 164500], ['875 Diamonds', 255500], ['2.010 Diamonds', 576000], ['4.830 Diamonds', 1333000]]) },
 ];
 
 const PHONE_FIELD = { key: 'phone', label: 'Nomor HP', type: 'phone', placeholder: '0812 3456 7890', help: 'Nomor tujuan, awalan 08 atau +62.' };
@@ -106,7 +111,7 @@ const PPOB = [
 ];
 
 GAMES.splice(0, GAMES.length, ...GAMES.filter(g => g.id !== 'valorant' && g.id !== 'steam'));
-GAMES.forEach(g => { g.kind = 'game'; if (['codm', 'ff', 'genshin', 'hok', 'mlbb', 'pubg', 'roblox'].includes(g.id)) g.cover = '/games/' + g.id + '.jpg'; });
+GAMES.forEach(g => { g.kind = 'game'; if (['codm', 'ff', 'genshin', 'hok', 'mlbb', 'pubg', 'roblox', 'magicchess'].includes(g.id)) g.cover = '/games/' + g.id + '.jpg'; });
 PPOB.forEach(p => { p.kind = 'ppob'; });
 
 const Catalog = {
