@@ -1227,3 +1227,5 @@ header.top,#top{border-bottom:1px solid #EEE7EE!important}
 .top .mnav summary{border:1px solid #E3DCE4!important;box-shadow:none!important;border-radius:14px!important}
 @media (max-width:767px){.av2__art{width:62%;max-width:290px;top:58px}.avg{padding-top:28px!important}.top .top__find{border-radius:14px!important}}
 @media (max-width:767px){section.avg{margin-top:0!important;padding-top:26px!important}}
+.av2__sub b{color:#E8455A}
+@media (max-width:767px){.av2__art{width:46%!important;max-width:210px!important;top:52px!important;right:-4px!important}.av2__sub{max-width:none!important;margin-top:28px!important;font-size:15px!important}.av2 h1{max-width:7.2em}}
